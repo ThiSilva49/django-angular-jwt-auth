@@ -1,0 +1,50 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Usuários</h1>
+      @if (authService.currentUser(); as me) {
+        <p class="welcome">Logado como <strong>{{ me.username }}</strong></p>
+      }
+    </div>
+    <div class="actions">
+      <a routerLink="/users/new" class="btn primary">+ Novo usuário</a>
+      <button class="btn" (click)="logout()">Sair</button>
+    </div>
+  </header>
+
+  @if (loading) {
+    <p>Carregando...</p>
+  } @else if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Usuário</th>
+          <th>E-mail</th>
+          <th>Nome</th>
+          <th>Criado em</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users; track user.id) {
+          <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.first_name }} {{ user.last_name }}</td>
+            <td>{{ user.created_at | date: 'dd/MM/yyyy' }}</td>
+            <td class="row-actions">
+              <a [routerLink]="['/users', user.id, 'edit']">Editar</a>
+              <button class="link-danger" (click)="remove(user)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">Nenhum usuário cadastrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

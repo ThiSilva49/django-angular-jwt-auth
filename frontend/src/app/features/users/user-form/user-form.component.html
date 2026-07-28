@@ -1,0 +1,46 @@
+<div class="page">
+  <h1>{{ isEditMode ? 'Editar usuário' : 'Novo usuário' }}</h1>
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Usuário
+      <input type="text" formControlName="username" />
+    </label>
+
+    <label>
+      E-mail
+      <input type="email" formControlName="email" />
+    </label>
+
+    <label>
+      Nome
+      <input type="text" formControlName="first_name" />
+    </label>
+
+    <label>
+      Sobrenome
+      <input type="text" formControlName="last_name" />
+    </label>
+
+    <label>
+      Bio
+      <input type="text" formControlName="bio" />
+    </label>
+
+    <label>
+      {{ isEditMode ? 'Nova senha (opcional)' : 'Senha' }}
+      <input type="password" formControlName="password" />
+    </label>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <div class="form-actions">
+      <button type="submit" class="btn primary" [disabled]="form.invalid || loading">
+        {{ loading ? 'Salvando...' : 'Salvar' }}
+      </button>
+      <a routerLink="/users" class="btn">Cancelar</a>
+    </div>
+  </form>
+</div>

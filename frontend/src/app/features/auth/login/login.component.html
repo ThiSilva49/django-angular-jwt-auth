@@ -1,0 +1,27 @@
+<div class="auth-page">
+  <form class="auth-card" [formGroup]="form" (ngSubmit)="submit()">
+    <h1>Entrar</h1>
+
+    <label>
+      Usuário
+      <input type="text" formControlName="username" autocomplete="username" />
+    </label>
+
+    <label>
+      Senha
+      <input type="password" formControlName="password" autocomplete="current-password" />
+    </label>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Entrando...' : 'Entrar' }}
+    </button>
+
+    <p class="hint">
+      Não tem conta? <a routerLink="/register">Cadastre-se</a>
+    </p>
+  </form>
+</div>
